@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nn-garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>nn-garden</h1>
+      <p>A small neural network, training live in your browser. Pick a dataset, change the shape of the network, and watch the boundary it learns.</p>
+    </header>
+
+    <div class="board">
+      <section class="controls">
+        <label>Dataset
+          <select id="dataset">
+            <option value="circle">Circle</option>
+            <option value="xor">XOR</option>
+            <option value="moons">Two moons</option>
+            <option value="spiral">Spiral</option>
+          </select>
+        </label>
+        <label>Noise <output id="noise-o">0.10</output>
+          <input id="noise" type="range" min="0" max="0.4" step="0.02" value="0.1">
+        </label>
+        <label>Hidden layers
+          <select id="layers"><option>1</option><option selected>2</option><option>3</option></select>
+        </label>
+        <label>Neurons per layer <output id="units-o">6</output>
+          <input id="units" type="range" min="2" max="10" step="1" value="6">
+        </label>
+        <label>Learning rate
+          <select id="lr">
+            <option>0.003</option><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Input features</legend>
+          <div id="features" class="features"></div>
+        </fieldset>
+        <div class="buttons">
+          <button id="play" class="main">Play</button>
+          <button id="step">Step</button>
+          <button id="reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="stage">
+        <canvas id="map" width="520" height="520" aria-label="decision boundary"></canvas>
+        <div class="readout">
+          <div><span>epoch</span><b id="epoch">0</b></div>
+          <div><span>train loss</span><b id="tloss">-</b></div>
+          <div><span>test loss</span><b id="vloss">-</b></div>
+          <div><span>test accuracy</span><b id="vacc">-</b></div>
+        </div>
+        <canvas id="loss" width="520" height="110" aria-label="loss over time"></canvas>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
