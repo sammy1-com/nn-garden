@@ -12,3 +12,5 @@ open index.html   # no build step, works from file://
 Pure JavaScript, tanh hidden layers, plain minibatch gradient descent, so it is fine for small networks and slow for big ones.
 Tested with headless Chromium: no console errors, loss falls on circle and xor, controls work, layout fits 380px wide. Not tested on other browsers.
 Datasets are generated from a fixed seed, so results are repeatable.
+
+Live: https://sammy1-com.github.io/nn-garden/
